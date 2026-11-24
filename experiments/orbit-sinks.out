@@ -1,0 +1,5 @@
+k=2: 16 map pairs, 40 shortest paths
+k=3: 441 map pairs, 1344 shortest paths
+k=4: 21904 map pairs, 76368 shortest paths
+ternary idempotent readers: 147600 password/word tests
+k=3, alphabet=3: 9261 tuples, 32211 shortest power paths

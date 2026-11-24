@@ -1,0 +1,7 @@
+2 False shortest 2 01 tested against 16 labeled pairs
+lift verified length 14 pair/start cases 32
+3 False shortest 8 00010111 tested against 729 labeled pairs
+lift verified length 116 pair/start cases 2187
+3 True shortest 4 1011 tested against 162 labeled pairs
+lift verified length 64 pair/start cases 486
+4 False no word through 12 obstruction pairs 56

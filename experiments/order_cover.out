@@ -1,0 +1,20 @@
+Exact minimum largest cover integer, rows r=1,2,3,4
+4 [12, 4, 4, 4]
+5 [60, 12, 6, 6]
+6 [60, 12, 6, 6]
+7 [420, 60, 12, 12]
+8 [840, 60, 30, 24]
+9 [2520, 126, 60, 40]
+10 [2520, 126, 63, 42]
+11 [27720, 660, 180, 84]
+12 [27720, 792, 360, 140]
+13 [360360, 2520, 420, 286]
+14 [360360, 2520, 840, 420]
+15 [360360, 2520, 1170, 660]
+16 [720720, 8580, 1980, 1170]
+Run-length cover implication verified on 39058 equal-form pairs for q=2..7, lengths 1..9
+Hypergeometric midpoint bound passed on 7770 exact triples, populations 1..35
+Finite lower-bound coefficient relative to k/h, displayed in floating point
+k=32000000, log(r)<=100, segments/unit=8, coefficient=0.401004
+k=800000000, log(r)<=1000, segments/unit=13, coefficient=0.749398
+k=20000000000, log(r)<=10000, segments/unit=25, coefficient=0.894072
