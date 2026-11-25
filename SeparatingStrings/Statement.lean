@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Order.Interval.Finset.Nat
 
 namespace SeparatingStrings
 

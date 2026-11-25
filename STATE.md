@@ -1,5 +1,7 @@
 # Separating words
 
+**Active verification objective, 2026-11-24.** The mathematical research below is now being checked in Lean 4.24.0. Pinned Mathlib is installed. Statement, Estimates, Kernel and Nearby produced compiled modules. The last full build identified local elaboration errors in Roots and Translation; a new build is checking the repairs. Next action: run `lake build SeparatingStrings.Moments`, repair downstream certificate elaboration and inspect `#print axioms separated_moments`. The complete DFA reduction follows that checkpoint. See VERIFICATION.md.
+
 2026-11-23. For distinct binary words x and y of the same length n, s(x,y) is the minimum number of states of a complete DFA accepting exactly one. Determine the growth of S(n) = max { s(x,y) : x,y ∈ {0,1}^n, x ≠ y }.
 
 **Principal theorem — PROVED.** S(n)=O(n^(1/3) (log n)^2) for complete binary DFAs. An explicit polynomial test distinguishes the occurrence-position sets by a smaller moment than the one used in Xu's September 2026 O(n^(1/3) (log n)^(7/3)) bound. See [the proof](proofs/separated-moments.md) and [finite checks](experiments/separated-moments.out). Two independent mathematical checks found no gap. Priority is unconfirmed; no formalization or external peer review.
