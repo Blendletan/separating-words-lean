@@ -1,6 +1,6 @@
 # Separating words
 
-**Active verification objective, 2026-11-24.** The mathematical research below is now being checked in Lean 4.24.0. Pinned Mathlib is installed. Statement, Estimates, Kernel and Nearby produced compiled modules. The last full build identified local elaboration errors in Roots and Translation; a new build is checking the repairs. Next action: run `lake build SeparatingStrings.Moments`, repair downstream certificate elaboration and inspect `#print axioms separated_moments`. The complete DFA reduction follows that checkpoint. See VERIFICATION.md.
+**Active verification objective, 2026-11-25.** `SeparatingStrings.separated_moments : SeparatedMoments 64` is FORMALIZED with pinned Lean and Mathlib v4.24.0. The default Lake build including Audit completed successfully. The axiom reports contain exactly `propext`, `Classical.choice`, and `Quot.sound`. Next action: compile the word reduction, arithmetic moduli, complete position and modular counters, and real state-bound estimates, then assemble the DFA theorem. See VERIFICATION.md.
 
 2026-11-23. For distinct binary words x and y of the same length n, s(x,y) is the minimum number of states of a complete DFA accepting exactly one. Determine the growth of S(n) = max { s(x,y) : x,y ∈ {0,1}^n, x ≠ y }.
 

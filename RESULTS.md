@@ -1,5 +1,9 @@
 # Results
 
+## Separated moments — FORMALIZED
+
+Lean 4.24.0 with pinned Mathlib proves the moment estimate with absolute constant 64 on the whole stated domain. The checked polynomial certificate includes explicit roots, the normalized Chebyshev quotient and strict sign domination. The axiom audit of the final declaration contains only `propext`, `Classical.choice` and `Quot.sound`. [Theorem](SeparatingStrings/Moments.lean) · [Quantifiers](SeparatingStrings/Statement.lean) · [Verification record](VERIFICATION.md)
+
 ## A smaller general upper bound — PROVED
 
 For all distinct equal-length binary words of length n, a complete DFA with O(n^(1/3) (log n)^2) states separates them. This improves the logarithmic exponent in Xu's September 2026 bound from 7/3 to 2. The factor n^(1/3) remains. The principal estimate gives distinct N-separated sets in {0,...,n} unequal power sums at some degree O(log n+√(n log n/N)). Prescribed roots remove the few nearby nonzero coefficients and a normalized Fejér kernel controls the tail. Two independent reviews checked the estimate, the shift back to integer moments, and the complete DFA. [Full proof](proofs/separated-moments.md) · [Xu's theorem](https://arxiv.org/pdf/2609.08191)

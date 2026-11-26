@@ -89,6 +89,42 @@ private theorem eval_sum_of_int_moments (A B : Finset ℕ) (q : ℝ[X])
     exact_mod_cast h i hi'
   rw [hr]
 
+/-- A polynomial taking value one at a distinguished position makes the signed
+sum strictly positive when oriented by the sign at that position. All other
+weights may vary independently throughout [-1,1]. -/
+theorem oriented_polynomial_sum_pos {S : Finset ℕ} {r n : ℕ}
+    (hr : r ∈ S) (hcount : (S.erase r).card ≤ n) (p : ℝ[X]) (weight : ℕ → ℝ)
+    (hroot : |weight r| = 1) (hp : p.eval (r : ℝ) = 1)
+    (hw : ∀ a ∈ S.erase r, |weight a| ≤ 1)
+    (htail : ∀ a ∈ S.erase r, |p.eval (a : ℝ)| ≤ 1 / ((n : ℝ)+1)) :
+    0 < weight r * (∑ a ∈ S, weight a * p.eval (a : ℝ)) := by
+  classical
+  let g : ℕ → ℝ := fun a => weight a * p.eval (a : ℝ)
+  have hgr : g r = weight r := by simp [g, hp]
+  have hc : ((S.erase r).card : ℝ) ≤ (n : ℝ) := by exact_mod_cast hcount
+  have htailSum : |∑ a ∈ S.erase r, g a| < 1 := calc
+    |∑ a ∈ S.erase r, g a| ≤ ∑ a ∈ S.erase r, |g a| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _a ∈ S.erase r, (1 / ((n : ℝ)+1)) := by
+      apply Finset.sum_le_sum
+      intro a ha
+      calc
+        |g a| = |weight a| * |p.eval (a : ℝ)| := abs_mul _ _
+        _ ≤ 1 * |p.eval (a : ℝ)| := mul_le_mul_of_nonneg_right (hw a ha) (abs_nonneg _)
+        _ ≤ 1 / ((n : ℝ)+1) := by simpa using htail a ha
+    _ = ((S.erase r).card : ℝ) / ((n : ℝ)+1) := by simp [div_eq_mul_inv]
+    _ < 1 := by apply (div_lt_iff₀ (by positivity : 0 < (n : ℝ)+1)).mpr; linarith
+  change 0 < weight r * (∑ a ∈ S, g a)
+  rw [← Finset.sum_erase_add S g hr, hgr]
+  obtain ⟨hl, hu⟩ := abs_lt.mp htailSum
+  by_cases hs : 0 ≤ weight r
+  · rw [abs_of_nonneg hs] at hroot
+    rw [hroot, one_mul]
+    linarith
+  · rw [abs_of_neg (lt_of_not_ge hs)] at hroot
+    have hneg : weight r = -1 := by linarith
+    rw [hneg]
+    linarith
+
 /-- A polynomial localized at zero certifies a nonzero ordinary integer moment
 of the original, unshifted sets. Common positions may lie outside the size cap. -/
 theorem exists_ne_moment_of_certificate {A B : Finset ℕ} {r n : ℕ}
@@ -101,8 +137,9 @@ theorem exists_ne_moment_of_certificate {A B : Finset ℕ} {r n : ℕ}
   by_contra! hall
   let q : ℝ[X] := p.comp (X - C (r : ℝ))
   have hdeg : q.natDegree ≤ p.natDegree := by
-    simpa only [q, Polynomial.natDegree_X_sub_C, Nat.mul_one] using
-      (Polynomial.natDegree_comp_le (p := p) (q := X - C (r : ℝ)))
+    calc
+      q.natDegree ≤ p.natDegree * (X - C (r : ℝ)).natDegree := Polynomial.natDegree_comp_le
+      _ = p.natDegree := by rw [Polynomial.natDegree_X_sub_C (r : ℝ), Nat.mul_one]
   let f : ℕ → ℝ := fun a => q.eval (a : ℝ)
   have heq : (∑ a ∈ A, f a) = ∑ b ∈ B, f b :=
     eval_sum_of_int_moments A B q (fun j hj => hall j (hj.trans hdeg))
@@ -111,9 +148,10 @@ theorem exists_ne_moment_of_certificate {A B : Finset ℕ} {r n : ℕ}
   have hzero' : f r = 1 := by
     rw [hf r hr]
     simpa using hzero
-  let w : ℕ → ℝ := fun a => if a ∈ A then f a else -f a
-  have hwabs (a : ℕ) : |w a| = |f a| := by
-    by_cases ha : a ∈ A <;> simp [w, ha]
+  let weight : ℕ → ℝ := fun a => if a ∈ A then 1 else -1
+  let w : ℕ → ℝ := fun a => weight a * f a
+  have hweight (a : ℕ) : |weight a| = 1 := by
+    by_cases ha : a ∈ A <;> simp [weight, ha]
   have hdisj : Disjoint (A \ B) (B \ A) := by
     rw [Finset.disjoint_left]
     intro a ha hb
@@ -121,12 +159,12 @@ theorem exists_ne_moment_of_certificate {A B : Finset ℕ} {r n : ℕ}
   have hplus : (∑ a ∈ A \ B, w a) = ∑ a ∈ A \ B, f a := by
     apply Finset.sum_congr rfl
     intro a ha
-    simp [w, (mem_sdiff.mp ha).1]
+    simp [w, weight, (mem_sdiff.mp ha).1]
   have hminus : (∑ a ∈ B \ A, w a) = -(∑ a ∈ B \ A, f a) := by
     rw [← Finset.sum_neg_distrib]
     apply Finset.sum_congr rfl
     intro a ha
-    simp [w, (mem_sdiff.mp ha).2]
+    simp [w, weight, (mem_sdiff.mp ha).2]
   have htotal : (∑ a ∈ diffSupport A B, w a) = 0 := by
     rw [diffSupport, Finset.sum_union hdisj, hplus, hminus]
     have h₁ := Finset.sum_inter_add_sum_diff A B f
@@ -143,23 +181,15 @@ theorem exists_ne_moment_of_certificate {A B : Finset ℕ} {r n : ℕ}
     dsimp [E]
     rw [Finset.card_erase_of_mem hr]
     omega
-  have hsum : (∑ a ∈ E, w a) = -(w r) := by
-    have hh := Finset.sum_erase_add (diffSupport A B) w hr
-    change (∑ a ∈ E, w a) + w r = _ at hh
-    linarith
-  have hbounded (a : ℕ) (ha : a ∈ E) : |w a| ≤ 1 / ((n : ℝ)+1) := by
+  have hbounded (a : ℕ) (ha : a ∈ E) : |f a| ≤ 1 / ((n : ℝ)+1) := by
     have hmem := Finset.mem_erase.mp ha
     have hmin' := hmin a hmem.2
     have hne : a-r ≠ 0 := by have := hmem.1; omega
-    rw [hwabs, hf a hmem.2]
+    rw [hf a hmem.2]
     exact (htail _ (Finset.mem_image.mpr ⟨a, hmem.2, rfl⟩) hne).le
-  have hcR : (E.card : ℝ) ≤ (n : ℝ) := by exact_mod_cast hcount
-  have htailSum : |∑ a ∈ E, w a| < 1 := calc
-    |∑ a ∈ E, w a| ≤ ∑ a ∈ E, |w a| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _a ∈ E, (1 / ((n : ℝ)+1)) := Finset.sum_le_sum hbounded
-    _ = (E.card : ℝ) / ((n : ℝ)+1) := by simp [div_eq_mul_inv]
-    _ < 1 := by apply (div_lt_iff₀ (by positivity : 0 < (n : ℝ)+1)).mpr; linarith
-  rw [hsum, abs_neg, hwabs, hzero', abs_one] at htailSum
-  exact (lt_irrefl 1) htailSum
+  have hpositive := oriented_polynomial_sum_pos hr hcount q weight (hweight r) hzero'
+    (fun a _ => (hweight a).le) hbounded
+  change 0 < weight r * (∑ a ∈ diffSupport A B, w a) at hpositive
+  simp [htotal] at hpositive
 
 end SeparatingStrings

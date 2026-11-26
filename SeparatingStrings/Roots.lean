@@ -37,7 +37,7 @@ theorem rootProduct_root {E : Finset ℕ} {a : ℕ} (ha : a ∈ E) (hp : 0 < a) 
 theorem rootProduct_tail {E : Finset ℕ} {T t : ℝ} (hT : 0 < T) (ht : T ≤ t)
     (hpos : ∀ a ∈ E, 0 < a) (hlt : ∀ a ∈ E, (a:ℝ) ≤ T) :
     |(rootProduct E).eval t| ≤ (t/T)^E.card * ∏ a ∈ E, (T/(a:ℝ)) := by
-  rw [rootProduct, eval_prod, abs_prod]
+  rw [rootProduct, eval_prod, Finset.abs_prod]
   calc
     _ ≤ ∏ a ∈ E, ((t/T)*(T/(a:ℝ))) := by
       apply Finset.prod_le_prod (fun _ _ => abs_nonneg _)
@@ -48,7 +48,7 @@ theorem rootProduct_tail {E : Finset ℕ} {T t : ℝ} (hT : 0 < T) (ht : T ≤ t
       rw [mul_comm (a:ℝ)⁻¹ t, ← div_eq_mul_inv, abs_of_nonpos (by linarith)]
       have heq : (t/T)*(T/(a:ℝ)) = t/a := by field_simp
       linarith
-    _ = _ := by simp [Finset.prod_mul_distrib]
+    _ = _ := by rw [Finset.prod_mul_distrib, Finset.prod_const]
 
 /-- Bound the product after spending one power of growth against each root. -/
 theorem damped_growth {x k w : ℝ} {r Q : ℕ} (hx : 1 ≤ x) (hk : 0 ≤ k)
@@ -59,8 +59,9 @@ theorem damped_growth {x k w : ℝ} {r Q : ℕ} (hx : 1 ≤ x) (hk : 0 ≤ k)
     have hh := (le_div_iff₀ (by positivity : 0 < 4*x)).mp h
     linarith
   calc
-    _ ≤ (x^Q*w) * k^Q := by gcongr
-                             exact hx
+    _ ≤ (x^Q*w) * k^Q := by
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hx hr) hw) (pow_nonneg hk Q)
     _ = w * (x*k)^Q := by rw [mul_pow]; ring
     _ ≤ w * ((4:ℝ)⁻¹)^Q := by gcongr
     _ = _ := by rw [inv_pow, div_eq_mul_inv]
