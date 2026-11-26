@@ -4,7 +4,9 @@
 
 Lean 4.24.0 with pinned Mathlib proves the moment estimate with absolute constant 64 on the whole stated domain. The checked polynomial certificate includes explicit roots, the normalized Chebyshev quotient and strict sign domination. The axiom audit of the final declaration contains only `propext`, `Classical.choice` and `Quot.sound`. [Theorem](SeparatingStrings/Moments.lean) · [Quantifiers](SeparatingStrings/Statement.lean) · [Verification record](VERIFICATION.md)
 
-## A smaller general upper bound — PROVED
+## A smaller general upper bound — FORMALIZED
+
+Lean proves $S(n)\le100000\,n^{1/3}(\log n)^2$ for every $n\ge3$ and the corresponding big-O statement at infinity. Separate declarations construct a complete DFA for each pair and characterize the maximum of the minimum state counts. [DFA bound](SeparatingStrings/DFABound.lean) · [Extremum](SeparatingStrings/WorstCase.lean)
 
 For all distinct equal-length binary words of length n, a complete DFA with O(n^(1/3) (log n)^2) states separates them. This improves the logarithmic exponent in Xu's September 2026 bound from 7/3 to 2. The factor n^(1/3) remains. The principal estimate gives distinct N-separated sets in {0,...,n} unequal power sums at some degree O(log n+√(n log n/N)). Prescribed roots remove the few nearby nonzero coefficients and a normalized Fejér kernel controls the tail. Two independent reviews checked the estimate, the shift back to integer moments, and the complete DFA. [Full proof](proofs/separated-moments.md) · [Xu's theorem](https://arxiv.org/pdf/2609.08191)
 
@@ -46,4 +48,4 @@ With equal-length competitors the random-word worst case exceeds floor(ln n/ln l
 - 1,612,716 small factor-spectrum checks, plus separate robustness, edit and endpoint-class tests. [Script](experiments/sparse-spectrum.py) · [Spectrum](experiments/sparse-spectrum.out) · [Edits](experiments/sparse-edits.out)
 - At degree 3 with no powering, the shortest universal W such that both 0W and 1W permute the image of W has length 8. One witness is 00010111. With the first generator required to be a permutation, length 4 suffices and is optimal, witnessed by 1011. [Script](experiments/permutation-image.py) · [Output](experiments/permutation-image.out)
 
-These claims have mathematical proofs or finite checks as labeled. They have not been formalized or externally peer-reviewed. Priority comparisons are limited to the sources located.
+The formalization covers the separated-set moment theorem and the complete-DFA upper bound. Other claims have the mathematical proofs or finite checks indicated above. External peer review and publication priority remain open.

@@ -1,5 +1,13 @@
 # Research journal
 
+## 2026-11-25 and 2026-11-26 — Lean verification
+
+The pinned Lean 4.24.0 project proves the separated-set moment lemma with absolute constant 64. The Lake build accepted the theorem, its certificate, and the vacuity examples. A second invocation replayed the axiom query and reported `propext`, `Classical.choice`, and `Quot.sound`. The example with common endpoints and adjacent opposite signs has signed moments 0, 0, 8. The checked milestone is Git commit `5c3d9f7`. [Theorem](SeparatingStrings/Moments.lean) · [Audit](SeparatingStrings/Audit.lean)
+
+The complete-DFA verification uses the first mismatch or a length-`2N` block with separated occurrence sets. The arithmetic proof gives small counting moduli using a central binomial coefficient. The formal counter uses `Fin p × Bool × Fin q`; an induction over input prefixes identifies its counter with completed occurrences. Numeric.lean uses the manuscript's ceiling of the cube-root times the natural logarithm. [Arithmetic](SeparatingStrings/Arithmetic.lean) · [Counter](SeparatingStrings/Counter.lean) · [Numeric estimates](SeparatingStrings/Numeric.lean)
+
+The integration check caught an ambiguous real cast while converting the quantitative inequality into Mathlib big-O. An explicit real type resolved it. The final build accepted all 20 project modules, including the prime-modulus variant and the attained maximum over distinct pairs. The axiom reports for both quantitative bounds and the big-O declaration match the moment theorem. The model audit proves $S(1)=2$. [Final build output](experiments/lean-verification.out)
+
 ## 2026-11-23
 
 Initialized an empty research workspace and checked the version history of Dumitru, the statement of the November preprint, and its permutation-identity input.

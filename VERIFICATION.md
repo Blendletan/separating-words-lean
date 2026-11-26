@@ -1,6 +1,6 @@
-# Lean verification of the separated-set moment bound
+# Lean verification of separated moments and the complete-DFA bound
 
-The project pins Lean and Mathlib to v4.24.0. The informal statement audited here is the distinguishing-moment lemma in [separated-moments.md](proofs/separated-moments.md). The formal target is `SeparatingStrings.separated_moments : SeparatedMoments 64`. Its hypotheses and conclusion are defined in [Statement.lean](SeparatingStrings/Statement.lean).
+The project pins Lean and Mathlib to v4.24.0. It verifies the distinguishing-moment lemma and its complete-DFA consequence in [separated-moments.md](proofs/separated-moments.md). The moment theorem has type `SeparatingStrings.SeparatedMoments 64`. The state bound is given both as a uniform inequality for every $n\ge3$ and as Mathlib big-O at infinity for the actual extremum $S(n)$. [Moment statement](SeparatingStrings/Statement.lean) · [DFA theorems](SeparatingStrings/DFABound.lean)
 
 ## Exact scope
 
@@ -33,8 +33,47 @@ The final check must compile the declaration itself with its stated type. The ex
 
 [Audit.lean](SeparatingStrings/Audit.lean) includes a nonvacuity witness for every admissible parameter pair and a degree-zero witness with an empty set. Its second example uses $A=\{0,3,8,12\}$, $B=\{0,4,7,12\}$, and $N=3$. It checks that the common endpoints cancel, the shifted support is $\{0,1,4,5\}$, and the first three signed moments are $0,0,8$. It also instantiates the general theorem with those sets. These examples check interpretation and boundary conventions.
 
-Run `lake build` from the project root to check the main theorem. Run `lake build +SeparatingStrings.Audit` to check the separate audit module, including the additional examples. To replay the axiom output after building the dependencies, run `lake env lean SeparatingStrings/Audit.lean`.
+Run `lake build` from the project root to check the default target, including the moment theorem and audit. To replay the main axiom output after building the dependencies, run `lake env lean SeparatingStrings/Moments.lean`. The audit also compares the main axiom report with its expected contents using `#guard_msgs`.
 
 **Verified milestone.** The pinned Lean compiler accepted `separated_moments : SeparatedMoments 64` and `Audit.positive_degree_example`. The Lake transcript records successful builds for `Certificate`, `Moments` and `Audit`, and the standalone replay of the two `#print axioms` commands reports exactly `propext`, `Classical.choice`, and `Quot.sound`. A separate check of both nearby-position theorems reported the same dependency list.
 
-This verifies the separated-set moment lemma. The complete DFA state bound still requires checked statements for the word-to-occurrence reduction, the existence and size of distinguishing moduli, the complete counter automaton and its state count, and the final asymptotic parameter choice. These assertions are outside the type `SeparatedMoments 64`.
+## Complete-DFA reduction
+
+The model takes binary words to be lists of Booleans. A witness to `HasSeparator x y k` contains a state type, its finite enumeration and a Mathlib DFA with at most $k$ states. Its transition function has type $\sigma\to\mathrm{Bool}\to\sigma$. Complementing the accepting set gives the other orientation with exactly the same states. [Separator.lean](SeparatingStrings/Separator.lean)
+
+The word proof uses zero-based starts and tests every letter of a complete block. An overlapping pair of starts at distance below $N$ induces a short period. At the first mismatch the two possible blocks cannot both have such a period. The occurrence sets meet the hypotheses of the checked moment theorem, including the closed interval bound. [Words.lean](SeparatingStrings/Words.lean) · [WordReduction.lean](SeparatingStrings/WordReduction.lean)
+
+The explicit state-count proof uses an elementary modification of the prime argument in the manuscript. If $0<z<2^h$, a central binomial coefficient supplies a positive integer $d\le2h$ that does not divide $z$. The least multiple of $d$ above $2N$ gives the clock modulus. Grouping power sums in $\mathbb Z/p\mathbb Z$ works for composite $p$ as well. A second small modulus distinguishes the ordinary counts. [Arithmetic.lean](SeparatingStrings/Arithmetic.lean)
+
+The prime version is also included. Given a nonzero integer $D$ with $|D|<2^h$, the prime-witness theorem supplies a prime $p$ with $c<p\le 2(512+2c+h)$ that does not divide $D$. Its proof uses Mathlib's central-binomial estimates from Bertrand's postulate. Applying it at the two thresholds yields prime clock and counter witnesses with the growth rates in the manuscript. [PrimeModuli.lean](SeparatingStrings/PrimeModuli.lean)
+
+The machine stores a clock in `Fin p`, a Boolean and a counter in `Fin q`. Induction on input prefixes proves that the clock counts from position zero, the Boolean records a matching proper prefix, and the counter records completed occurrences in the chosen residue class. The endpoint map $a\mapsto a+L-1$ proves equality with the number of qualifying starts, including windows crossing the clock boundary. [Counter.lean](SeparatingStrings/Counter.lean)
+
+The parameter is exactly $N=\lceil n^{1/3}\log n\rceil$. The explicit estimates use it for $n\ge27$ and yield a state-count constant of 100000. Smaller admissible lengths can use a DFA reading a single differing position. [Numeric.lean](SeparatingStrings/Numeric.lean)
+
+The formal extremum uses a natural infimum for each pair and a maximum over the finite space of pairs of length-$n$ words. The minimum is attained with exactly that many states for every distinct pair. For every positive $n$, a distinct pair attains the maximum. The zero assigned to diagonal pairs leaves this maximum unchanged. The empty distinct-pair domain at length zero has value zero by convention. The model audit proves $S(1)=2$ and tests a clock wrap, an ignored residue, and an incomplete final window. [Extrema](SeparatingStrings/WorstCase.lean) · [Model audit](SeparatingStrings/DFAAudit.lean)
+
+The assembled proof gives
+
+$$
+S(n)\le 100000\,n^{1/3}(\log n)^2 \quad (n\ge3).
+$$
+
+An independent Lean invocation compiled DFABound.lean and printed the following transitive dependencies.
+
+```text
+'SeparatingStrings.complete_dfa_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparatingStrings.worst_case_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparatingStrings.worst_case_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+To reproduce the checks from a checkout with Elan installed, run the commands below. The cache command obtains precompiled dependencies for the pinned Mathlib revision.
+
+```sh
+lake exe cache get
+lake build
+lake env lean SeparatingStrings/Moments.lean
+lake env lean SeparatingStrings/DFABound.lean
+```
+
+**Final verification status, 2026-11-26.** The default Lake build succeeded with all 20 project modules reachable from its root. The pinned compiler was Lean 4.24.0, commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. The main theorem and big-O axiom reports are also enforced with `#guard_msgs`. All requested proof obligations are discharged. [Axiom reports and build result](experiments/lean-verification.out)

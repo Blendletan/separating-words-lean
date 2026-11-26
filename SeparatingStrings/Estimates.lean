@@ -46,7 +46,7 @@ theorem kernelOrder_scale {n T : ℕ} (hn : 0 < n) (hT : 0 < T) :
   have hs : (2 * Real.sqrt ((n:ℝ)/T))^2 ≤ (kernelOrder n T : ℝ)^2 :=
     pow_le_pow_left₀ (by positivity) h 2
   rw [mul_pow, Real.sq_sqrt (by positivity)] at hs
-  exact (div_le_iff₀ hT').mp (by convert hs using 1 <;> ring)
+  exact (div_le_iff₀ hT').mp (by convert hs using 1; ring)
 
 /-- Convert the integer construction degree to one uniform real bound. -/
 theorem certificate_degree_bound {n N : ℕ} (hn : 3 ≤ n) (hN : 0 < N) :
@@ -108,6 +108,6 @@ theorem tail_budget {n : ℕ} (hn : 3 ≤ n) :
   change (n:ℝ)^2 * Real.exp (2*(J:ℝ)) / 4^(6*J) < 1/((n:ℝ)+1)
   rw [div_lt_div_iff₀ (by positivity) hn0, one_mul, Nat.mul_comm 6 J, pow_mul]
   change _ < v^6
-  exact lt_of_le_of_lt (by convert hprod using 1 <;> ring) hlt
+  exact lt_of_le_of_lt (by convert hprod using 1; ring) hlt
 
 end SeparatingStrings

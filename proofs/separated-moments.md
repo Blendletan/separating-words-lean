@@ -1,5 +1,7 @@
 # A worst-case upper bound from sparse occurrence positions
 
+**FORMALIZED in Lean 4.** The moment estimate below holds with absolute constant 64. For every $n\ge3$, the complete-DFA consequence holds with $S(n)\le100000\,n^{1/3}(\log n)^2$. The verification record identifies the exact statements, proof differences, and axiom checks. [Verification record](../VERIFICATION.md) · [Moment theorem](../SeparatingStrings/Moments.lean) · [DFA theorem](../SeparatingStrings/DFABound.lean)
+
 **PROVED.** For distinct equal-length binary words of length n, a complete deterministic finite automaton of size O(n^(1/3) (log n)^2) separates the pair. The bound is uniform in the words. Logarithms in this proof are natural.
 
 The occurrence-position reduction and the modular counting automaton are due to Chase. Xu's September 2026 proof obtains logarithmic exponent 7/3 by using a gap at the beginning of a coefficient sequence. We retain the spacing of *both* occurrence sets throughout the sequence. The following polynomial estimate is the step that changes the bound.

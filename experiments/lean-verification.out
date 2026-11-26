@@ -1,0 +1,12 @@
+info: SeparatingStrings/DFAAudit.lean:79:0: 'SeparatingStrings.modular_occurrence_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeparatingStrings/DFAAudit.lean:80:0: 'SeparatingStrings.DFAAudit.distinct_pair_at_length' depends on axioms: [propext, Quot.sound]
+info: SeparatingStrings/DFAAudit.lean:81:0: 'SeparatingStrings.DFAAudit.two_le_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeparatingStrings/DFAAudit.lean:82:0: 'SeparatingStrings.DFAAudit.S_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeparatingStrings/DFAAudit.lean:83:0: 'SeparatingStrings.DFAAudit.wraparound_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeparatingStrings/PrimeModuli.lean:141:0: 'SeparatingStrings.prime_residue_count_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeparatingStrings/Moments.lean:22:0: 'SeparatingStrings.separated_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeparatingStrings/Audit.lean:71:0: 'SeparatingStrings.Audit.positive_degree_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeparatingStrings/DFABound.lean:58:0: 'SeparatingStrings.complete_dfa_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeparatingStrings/DFABound.lean:59:0: 'SeparatingStrings.worst_case_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeparatingStrings/DFABound.lean:60:0: 'SeparatingStrings.worst_case_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2132 jobs).

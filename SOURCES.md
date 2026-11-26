@@ -1,5 +1,7 @@
 # Primary sources
 
+The Lean verification uses Mathlib v4.24.0 at commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. The project uses its Chebyshev cosine and derivative identities, finite sums and products, central-binomial bounds, total DFA model, and `Asymptotics.IsBigO`. All other library revisions and the Lean version are pinned. [Dependency manifest](lake-manifest.json) · [Lean toolchain](lean-toolchain) · [Verification record](VERIFICATION.md)
+
 - Dumitru withdrew the March 2025 squared-log bound on 2 April 2025, citing an error in Theorem 1. [Author's withdrawal](https://arxiv.org/abs/2503.23184)
 - Chase proves a general upper bound with exponent one third. Xu's September 2026 preprint states an elementary proof giving O(n^(1/3) (log n)^(7/3)). [Chase](https://arxiv.org/abs/2007.12097) · [Xu](https://arxiv.org/abs/2609.08191)
 - Xu and Regan, appendix A, construct positive balanced identities of the symmetric group. The underlying automata have permutation letters. [Paper](https://arxiv.org/html/2610.11098v1)

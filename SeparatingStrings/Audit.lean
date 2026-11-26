@@ -65,6 +65,8 @@ theorem positive_degree_example :
   · exact hgap moment_values.1
   · exact hgap moment_values.2.1
 
+/-- info: 'SeparatingStrings.separated_moments' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
 #print axioms SeparatingStrings.separated_moments
 #print axioms positive_degree_example
 
